@@ -2271,6 +2271,7 @@
       transition: background 0.2s, color 0.2s;
     }
     .btn-request-mobile:hover { background: var(--gold); color: var(--bg); }
+    a.btn-request-mobile { text-decoration: none; align-items: center; }   /* R1-1: it is now a link to the app */
     @media (max-width: 980px) { .btn-request-mobile { display: inline-flex; } }
 
     /* ══ SOCIAL PROOF ════════════════════════════════════════════ */
@@ -2482,6 +2483,15 @@
     }
     .cookie-banner-body a { color: var(--gold); text-decoration: none; }
     .cookie-banner-body a:hover { color: var(--gold-hi); }
+    /* R1-1: on phones the banner is a compact bar (no title, two equal buttons side by side) so it no longer covers the bottom
+       of the first screen. The main start button is in the fixed top bar, so nothing important sits under it. */
+    @media (max-width: 600px) {
+      .cookie-banner { padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); gap: 8px; }
+      .cookie-banner-title { display: none; }
+      .cookie-banner-body { font-size: 11.5px; line-height: 1.5; }
+      .cookie-banner-actions { width: 100%; gap: 8px; }
+      .cookie-banner-actions .cbtn { flex: 1 1 0; padding: 9px 10px; }
+    }
     .cookie-banner-actions { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
     .cbtn {
       font-size: 12px; font-weight: 500;
@@ -2493,79 +2503,7 @@
     .cbtn-accept:hover { background: var(--gold-hi); border-color: var(--gold-hi); }
     .cbtn-reject { background: transparent; color: var(--t3); border-color: var(--b1); }
     .cbtn-reject:hover { border-color: var(--t4); color: var(--t0); }
-    .cbtn-manage {
-      background: transparent; color: var(--t5);
-      border-color: transparent; padding-left: 10px; padding-right: 10px;
-    }
-    .cbtn-manage:hover { color: var(--t3); }
 
-    /* ══ COOKIE PREFERENCES MODAL ════════════════════════════════ */
-    .cprefs-overlay {
-      position: fixed; inset: 0; z-index: 9100;
-      background: rgba(1,2,8,0.72);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      display: flex; align-items: center; justify-content: center;
-      padding: 24px;
-      opacity: 0; pointer-events: none;
-      transition: opacity 0.28s ease;
-    }
-    .cprefs-overlay.open { opacity: 1; pointer-events: all; }
-    [data-theme="light"] .cprefs-overlay { background: rgba(30,40,60,0.5); }
-    .cprefs-box {
-      background: var(--bg2); border: 1px solid var(--b1);
-      border-radius: 20px; width: 100%; max-width: 480px;
-      padding: 38px 38px 32px;
-      transform: translateY(20px) scale(0.98);
-      transition: transform 0.34s cubic-bezier(0.22,1,0.36,1);
-    }
-    .cprefs-overlay.open .cprefs-box { transform: none; }
-    [data-theme="light"] .cprefs-box { background: var(--card); }
-    .cprefs-head {
-      display: flex; align-items: center;
-      justify-content: space-between; margin-bottom: 26px;
-    }
-    .cprefs-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 24px; font-weight: 400; color: var(--t0);
-    }
-    .cprefs-x {
-      background: none; border: none; color: var(--t5);
-      font-size: 16px; cursor: pointer; padding: 4px;
-      line-height: 1; transition: color 0.2s;
-    }
-    .cprefs-x:hover { color: var(--t2); }
-    .ccat { padding: 16px 0; border-bottom: 1px solid var(--b0); }
-    .ccat:last-of-type { border-bottom: none; padding-bottom: 0; }
-    .ccat-head {
-      display: flex; align-items: center;
-      justify-content: space-between; margin-bottom: 7px;
-    }
-    .ccat-name { font-size: 13px; font-weight: 500; color: var(--t1); }
-    .ccat-desc { font-size: 12px; color: var(--t4); line-height: 1.7; }
-    .ccat-badge {
-      font-family: 'DM Mono', monospace; font-size: 9px;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--t5); padding: 3px 8px;
-      border: 1px solid var(--b0); border-radius: 4px;
-    }
-    /* Toggle switch */
-    .ctoggle { position: relative; display: inline-block; width: 40px; height: 22px; flex-shrink: 0; }
-    .ctoggle input { opacity: 0; width: 0; height: 0; position: absolute; }
-    .ctoggle-sl {
-      position: absolute; inset: 0;
-      background: var(--b1); border-radius: 22px;
-      cursor: pointer; transition: background 0.22s;
-    }
-    .ctoggle-sl::before {
-      content: ''; position: absolute;
-      width: 16px; height: 16px; left: 3px; top: 3px;
-      background: var(--t4); border-radius: 50%;
-      transition: transform 0.22s, background 0.22s;
-    }
-    .ctoggle input:checked + .ctoggle-sl { background: var(--gold); }
-    .ctoggle input:checked + .ctoggle-sl::before { transform: translateX(18px); background: #06090e; }
-    .cprefs-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 24px; }
 
     /* ══ FOOTER LINKS ════════════════════════════════════════════ */
     footer {
@@ -2614,7 +2552,6 @@
       .footer-link { font-size: 11px; }
       .cookie-banner { padding: 16px 16px; }
       .cookie-banner-actions { flex-wrap: wrap; gap: 8px; }
-      .cprefs-box { padding: 28px 20px 24px; }
     }
 
     /* ══ RESPONSIVE (relocated to end of stylesheet on purpose — these
@@ -2829,7 +2766,9 @@
   </ul>
 
   <div class="nav-right">
-    <button class="btn-request-mobile" id="openModalMobile" data-cta="nav_access_mobile" onclick="openModal()">Get access →</button>
+    <!-- R1-1: on phones the one button that is always on screen is the start action (it used to open the pilot form). The pilot
+         form is still one tap away: "Start a founder pilot" in the hero and "Get access" in the contact section. -->
+    <a class="btn-request-mobile" id="startMobile" href="https://app.quorumvault.org?utm_source=website&utm_medium=cta&utm_campaign=founder_positioning&utm_content=nav_mobile" target="_blank" rel="noopener" data-track="cta_nav_mobile">Bring a decision →</a>
     <button class="toggle" id="themeBtn" aria-label="Toggle light/dark mode">
       <div class="toggle-thumb"></div>
       <span class="toggle-label l">☀</span>
@@ -2948,7 +2887,7 @@
     </div>
     <p class="r d2" style="margin-top:32px; font-size:14px; color:var(--t4); line-height:1.9;">
       Something else? Anything you are weighing works, and the review is the same.<br />
-      <a href="https://app.quorumvault.org/?scenario=leave_job&utm_source=website&utm_medium=cta&utm_campaign=founder_positioning&utm_content=decision_leave_job" target="_blank" rel="noopener" style="color:var(--gold); border-bottom:1px solid var(--gold-lo);">Thinking of leaving a job to start something of your own?</a>
+      <a href="https://app.quorumvault.org/?scenario=side_project&utm_source=website&utm_medium=cta&utm_campaign=founder_positioning&utm_content=decision_leave_job" target="_blank" rel="noopener" style="color:var(--gold); border-bottom:1px solid var(--gold-lo);">Thinking of leaving a job to start something of your own?</a>
     </p>
   </div>
 </div>
@@ -4183,86 +4122,20 @@
 
 <!-- ══ COOKIE CONSENT BANNER ══════════════════════════════════════════
      S1-01: shown on first visit, after 900ms, if no consent stored.
-     Slides up from bottom. Three choices, no dark patterns.
+     Slides up from bottom. Two choices: Essential only (the default, and what applies until a choice is made) or Accept all.
 ══════════════════════════════════════════════════════════════════════ -->
 <div id="cookieBanner" class="cookie-banner" role="region" aria-label="Cookie consent">
   <div class="cookie-banner-text">
-    <p class="cookie-banner-title">Your privacy on Quorum</p>
+    <p class="cookie-banner-title">Cookies on Quorum</p>
     <p class="cookie-banner-body">
-      Quorum uses local storage to remember your theme preference and, with your consent,
-      to maintain your session history across visits.
-      No advertising or third-party tracking is used.
+      Essential storage keeps this site working and is always on. &ldquo;Accept all&rdquo; also lets the Quorum app remember your
+      decision history on this device. On &ldquo;Essential only&rdquo; the app still works, but it won&rsquo;t keep your history.
       <a href="/cookies" rel="noopener">Cookie Policy</a>
     </p>
   </div>
   <div class="cookie-banner-actions">
-    <button class="cbtn cbtn-manage"  onclick="openCookiePrefs()">Manage Preferences</button>
-    <button class="cbtn cbtn-reject"  onclick="setCookieConsent('essential')">Reject Non-Essential</button>
-    <button class="cbtn cbtn-accept"  onclick="setCookieConsent('all')">Accept All</button>
-  </div>
-</div>
-
-<!-- ══ COOKIE PREFERENCES MODAL ════════════════════════════════════════
-     S1-05: full category breakdown with toggles.
-══════════════════════════════════════════════════════════════════════ -->
-<div id="cookiePrefsModal" class="cprefs-overlay" role="dialog" aria-modal="true" aria-label="Cookie preferences">
-  <div class="cprefs-box">
-    <div class="cprefs-head">
-      <h2 class="cprefs-title">Cookie Preferences</h2>
-      <button class="cprefs-x" onclick="closeCookiePrefs()" aria-label="Close">✕</button>
-    </div>
-
-    <div class="ccat">
-      <div class="ccat-head">
-        <span class="ccat-name">Strictly Necessary</span>
-        <span class="ccat-badge">Always on</span>
-      </div>
-      <p class="ccat-desc">
-        Required for the website to function. Stores your theme preference
-        (<code>q-theme</code>) and this consent record (<code>quorum_cookie_consent</code>).
-        Cannot be disabled.
-      </p>
-    </div>
-
-    <div class="ccat">
-      <div class="ccat-head">
-        <span class="ccat-name">Functional</span>
-        <label class="ctoggle" aria-label="Toggle functional storage">
-          <input type="checkbox" id="prefFunctional" />
-          <span class="ctoggle-sl"></span>
-        </label>
-      </div>
-      <p class="ccat-desc">
-        Allows the Quorum app to remember your decision history and device across visits.
-        Includes <code>quorum_session_ids</code> and <code>quorum_device_id</code>
-        set by the Quorum application after sign-in.
-      </p>
-    </div>
-
-    <div class="ccat">
-      <div class="ccat-head">
-        <span class="ccat-name">Analytics</span>
-        <span class="ccat-badge">Not in use</span>
-      </div>
-      <p class="ccat-desc">
-        Quorum does not currently use analytics cookies or third-party tracking scripts on this website.
-      </p>
-    </div>
-
-    <div class="ccat">
-      <div class="ccat-head">
-        <span class="ccat-name">Marketing</span>
-        <span class="ccat-badge">Not in use</span>
-      </div>
-      <p class="ccat-desc">
-        No advertising or marketing cookies are used on this website.
-      </p>
-    </div>
-
-    <div class="cprefs-actions">
-      <button class="cbtn cbtn-reject" onclick="savePrefs('essential')">Reject Non-Essential</button>
-      <button class="cbtn cbtn-accept" onclick="savePrefs('custom')">Save Preferences</button>
-    </div>
+    <button class="cbtn cbtn-accept" onclick="setCookieConsent('essential')">Essential only</button>
+    <button class="cbtn cbtn-reject" onclick="setCookieConsent('all')">Accept all</button>
   </div>
 </div>
 
@@ -4579,7 +4452,7 @@
      CONSENT MANAGEMENT  (S1-01 / S1-05)
      ─────────────────────────────────────────────────────────────
      Storage key : 'quorum_cookie_consent'
-     Shape       : { level: 'all'|'essential'|'custom',
+     Shape       : { level: 'all'|'essential',
                      prefs: { functional: boolean },
                      ts: ISO-string, v: 1 }
 
@@ -4589,27 +4462,53 @@
 
   const CONSENT_KEY = 'quorum_cookie_consent'
 
-  function getConsent() {
-    try { return JSON.parse(localStorage.getItem(CONSENT_KEY) || 'null') }
-    catch { return null }
+  /* The choice is also kept in ONE small cookie on the parent domain, so the app (app.quorumvault.org) knows the answer and
+     does not ask again. It holds only the choice and the time, in the same shape the app uses. Outside quorumvault.org
+     (localhost, preview URLs) it is host-only. Until a choice is made nothing is written and Essential only applies. */
+  const SHARED_COOKIE_DOMAIN = /(^|\.)quorumvault\.org$/i.test(location.hostname) ? '.quorumvault.org' : null
+
+  function readSharedChoice() {
+    try {
+      const hit = document.cookie.split('; ').find(p => p.startsWith(CONSENT_KEY + '='))
+      if (!hit) return null
+      const o = JSON.parse(decodeURIComponent(hit.slice(CONSENT_KEY.length + 1)))
+      return o && typeof o.functional === 'boolean' ? o : null
+    } catch { return null }
   }
 
-  function persistConsent(level, prefs) {
+  function writeSharedChoice(functional) {
     try {
-      localStorage.setItem(CONSENT_KEY, JSON.stringify({
-        level,
-        prefs: prefs || { functional: level === 'all' },
-        ts: new Date().toISOString(),
-        v: 1
-      }))
+      const value = encodeURIComponent(JSON.stringify({ functional, analytics: functional, ts: Date.now() }))
+      document.cookie = CONSENT_KEY + '=' + value + '; Max-Age=31536000; Path=/; SameSite=Lax'
+        + (location.protocol === 'https:' ? '; Secure' : '')
+        + (SHARED_COOKIE_DOMAIN ? '; Domain=' + SHARED_COOKIE_DOMAIN : '')
     } catch {}
+  }
+
+  function getConsent() {
+    try {
+      const own = JSON.parse(localStorage.getItem(CONSENT_KEY) || 'null')
+      if (own) return own
+      const shared = readSharedChoice()          // answered already in the app? adopt it quietly
+      if (!shared) return null
+      const adopted = { level: shared.functional ? 'all' : 'essential', prefs: { functional: shared.functional }, ts: new Date().toISOString(), v: 1 }
+      try { localStorage.setItem(CONSENT_KEY, JSON.stringify(adopted)) } catch {}
+      return adopted
+    } catch { return null }
+  }
+
+  function persistConsent(level) {
+    const functional = level === 'all'
+    try {
+      localStorage.setItem(CONSENT_KEY, JSON.stringify({ level, prefs: { functional }, ts: new Date().toISOString(), v: 1 }))
+    } catch {}
+    writeSharedChoice(functional)
   }
 
   /* ── Banner actions ─────────────────────────────────────────── */
   function setCookieConsent(level) {
-    persistConsent(level, { functional: level === 'all' })
+    persistConsent(level === 'all' ? 'all' : 'essential')
     hideBanner()
-    closeCookiePrefs()
   }
 
   function showBanner() {
@@ -4627,37 +4526,7 @@
     setTimeout(() => { b.style.visibility = 'hidden' }, 450)
   }
 
-  /* ── Preferences modal actions ──────────────────────────────── */
-  function openCookiePrefs() {
-    const consent  = getConsent()
-    const fToggle  = document.getElementById('prefFunctional')
-    if (fToggle) fToggle.checked = consent?.prefs?.functional ?? false
-    const m = document.getElementById('cookiePrefsModal')
-    if (m) m.classList.add('open')
-  }
-
-  function closeCookiePrefs() {
-    const m = document.getElementById('cookiePrefsModal')
-    if (m) m.classList.remove('open')
-  }
-
-  function savePrefs(mode) {
-    if (mode === 'essential') {
-      persistConsent('essential', { functional: false })
-    } else {
-      const functional = document.getElementById('prefFunctional')?.checked ?? false
-      persistConsent('custom', { functional })
-    }
-    closeCookiePrefs()
-    hideBanner()
-  }
-
-  /* Close prefs on backdrop click */
-  document.getElementById('cookiePrefsModal')?.addEventListener('click', function (e) {
-    if (e.target === this) closeCookiePrefs()
-  })
-
-  /* Show banner after 900 ms on first visit */
+  /* Show banner after 900 ms on first visit (never when a choice already exists here or in the app) */
   ;(function initConsent() {
     if (!getConsent()) setTimeout(showBanner, 900)
   })()
@@ -4777,6 +4646,47 @@
     const t = e.target.closest('[data-track]')
     if (!t) return
     track(t.dataset.track)
+  })
+
+  /* ── FIRST-PARTY VISIT / CLICK COUNTS (R1-7) ───────────────────
+     Counts "a page was opened" and "a start button was tapped" so the usage dashboard can show landing visits and clicks next to
+     what happens in the app. Anonymous by design: nothing is stored on the device (no cookie, no local storage), no id is sent,
+     and the payload is a page name, a button name, a coarse device class and campaign tags the link itself carries. The
+     request goes to our own app's events endpoint. Independent of the Meta Pixel above, which is unchanged. */
+  const BEACON_URL = 'https://app.quorumvault.org/api/events'
+  const safeTok = v => (typeof v === 'string' ? v.trim().toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9._-]/g, '').slice(0, 40) : '') || null
+  function beaconContext() {
+    const q = new URLSearchParams(location.search)
+    const ua = navigator.userAgent || ''
+    const ctx = {
+      device_class: /iPhone|iPad|iPod/i.test(ua) ? 'ios' : /Android/i.test(ua) ? 'android' : /Windows NT|Macintosh|X11|CrOS/i.test(ua) ? 'desktop' : 'other',
+      utm_source: safeTok(q.get('utm_source')), utm_medium: safeTok(q.get('utm_medium')),
+      utm_campaign: safeTok(q.get('utm_campaign')), utm_content: safeTok(q.get('utm_content')),
+    }
+    try { if (document.referrer) { const h = new URL(document.referrer).hostname; if (h && h !== location.hostname) ctx.ref = safeTok(h) } } catch {}
+    Object.keys(ctx).forEach(k => { if (!ctx[k]) delete ctx[k] })
+    return ctx
+  }
+  function siteBeacon(event, props) {
+    try {
+      const body = JSON.stringify({ event, props: Object.assign({ page: 'home' }, beaconContext(), props || {}) })
+      // text/plain keeps this a "simple" request, so the browser sends it straight away with no preflight round-trip.
+      if (navigator.sendBeacon && navigator.sendBeacon(BEACON_URL, new Blob([body], { type: 'text/plain;charset=UTF-8' }))) return
+      fetch(BEACON_URL, { method: 'POST', body, keepalive: true, mode: 'no-cors', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=UTF-8' } }).catch(() => {})
+    } catch {}
+  }
+  siteBeacon('site_view')
+  document.addEventListener('click', e => {
+    // A link to the app is named by the placement tag it carries (utm_content), so every button is told apart even without data-track.
+    const a = e.target.closest('a[href^="https://app.quorumvault.org"]')
+    if (a) {
+      let name = null
+      try { name = safeTok(new URL(a.href).searchParams.get('utm_content')) } catch {}
+      siteBeacon('site_cta_click', { cta: name || safeTok(a.dataset.track) || 'app_link', target: 'app' })
+      return
+    }
+    const b = e.target.closest('[data-track], [data-cta]')
+    if (b) siteBeacon('site_cta_click', { cta: safeTok(b.dataset.track || b.dataset.cta) || 'button', target: 'site' })
   })
 </script>
 

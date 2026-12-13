@@ -773,11 +773,12 @@ app.get('/cookies', (_req, res) => res.send(LEGAL_SHELL('Cookie Policy', `
   <hr class="legal-rule" />
 
   <p class="legal-lead">
-    Quorum's own application does not use traditional HTTP cookies. Instead, we use browser
-    <strong>local storage</strong> — a similar technology that stores small pieces of data
-    in your browser. This page lists every key we store, what it contains, and how to manage it.
-    The one exception is the Meta Pixel described under Analytics below, which does set
-    conventional first-party cookies.
+    Quorum mostly stores things in browser <strong>local storage</strong> — a similar technology
+    that keeps small pieces of data in your browser. The one cookie we set ourselves is a small
+    one that records whether you chose &ldquo;Essential only&rdquo; or &ldquo;Accept all&rdquo;, so this
+    website and the app do not ask you twice. This page lists every key we store, what it contains,
+    and how to manage it. The Meta Pixel described under Analytics below also sets conventional
+    first-party cookies.
   </p>
 
   <div class="legal-section">
@@ -789,8 +790,8 @@ app.get('/cookies', (_req, res) => res.send(LEGAL_SHELL('Cookie Policy', `
         <span class="cookie-badge badge-necessary">Strictly Necessary</span>
       </div>
       <div class="cookie-card-body">
-        <p class="cookie-card-purpose">Records your cookie consent choices (necessary, functional, analytics). Required to respect your preferences across visits.</p>
-        <p class="cookie-card-duration">Duration: Until manually cleared</p>
+        <p class="cookie-card-purpose">Records your cookie choice (Essential only or Accept all). Kept in local storage and also as one small cookie on quorumvault.org, so the website and the app share your answer. It holds your choice and the time you made it, nothing else. Until you choose, only essential storage applies.</p>
+        <p class="cookie-card-duration">Duration: Local storage until manually cleared; cookie 1 year</p>
       </div>
     </div>
 
@@ -863,12 +864,14 @@ app.get('/cookies', (_req, res) => res.send(LEGAL_SHELL('Cookie Policy', `
 
   <div class="legal-section">
     <h2>Analytics</h2>
-    <p>Quorum uses the Meta Pixel (Meta/Facebook) on our public marketing pages to measure the performance of our Meta ad campaigns — for example, recording a page visit or a completed booking so we know an ad led to it. The Pixel is not used inside the signed-in Quorum application, and no decision content is ever shared with Meta. See <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta's Privacy Policy</a> for how Meta itself handles this data. Beyond the Meta Pixel, Quorum does not use any other third-party analytics or cross-site tracking technologies. The analytics toggle in your consent preferences is reserved for potential future use and is off by default.</p>
+    <p>Quorum uses the Meta Pixel (Meta/Facebook) on our public marketing pages to measure the performance of our Meta ad campaigns — for example, recording a page visit or a completed booking so we know an ad led to it. The Pixel is not used inside the signed-in Quorum application, and no decision content is ever shared with Meta. See <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta's Privacy Policy</a> for how Meta itself handles this data. Beyond the Meta Pixel, Quorum does not use any other third-party analytics or cross-site tracking technologies. The analytics setting that comes with &ldquo;Accept all&rdquo; is reserved for potential future use; nothing reads it today.</p>
+
+    <p>We also count page visits and button clicks on this website with our own anonymous counter. It sends only a page name, a button name, a device type and the campaign tags in the link, stores nothing on your device and carries no identifier.</p>
   </div>
 
   <div class="legal-section">
     <h2>Managing your preferences</h2>
-    <p>You can update your consent choices at any time via the <a href="${APP_URL}/settings/privacy" target="_blank" rel="noopener">Privacy Center</a> in app Settings. Revoking functional consent means new session IDs and device identifiers will no longer be written to your device. Previously created sessions remain accessible via their direct URL.</p>
+    <p>The banner offers two choices: <strong>Essential only</strong> (what applies until you choose) and <strong>Accept all</strong>. You can change your mind at any time via the <a href="${APP_URL}/settings/privacy" target="_blank" rel="noopener">Privacy Center</a> in app Settings. Choosing Essential only, or revoking functional consent, means new session IDs and device identifiers will no longer be written to your device. Previously created sessions remain accessible via their direct URL.</p>
   </div>
 `)))
 

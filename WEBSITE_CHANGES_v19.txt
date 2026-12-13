@@ -1,0 +1,28 @@
+WEBSITE CHANGES v19 (Dec 2026) - first-visitor test fixes (R1-1, R1-7)
+
+FILES: index.html, server.js, tests/site-consent.test.mjs (new). Run the tests with:
+  node --test tests/site-consent.test.mjs tests/waitlist-fields.test.mjs
+
+1. COOKIE BANNER: two choices, "Essential only" (first, highlighted, and what applies until a choice is made) and "Accept all".
+   The "Manage Preferences" screen and its code are gone. Nothing is written to the device before a choice is made.
+   The old sentence "No advertising or third-party tracking is used" is NOT in the new text, because this page loads the Meta Pixel.
+   The Meta Pixel itself is unchanged.
+2. PHONES: the banner is a compact bar (no title, two buttons side by side, ~150px at 375px wide instead of covering a third of the
+   screen). The always-visible phone button in the top bar is now "Bring a decision ->" and goes to the app (it used to open the
+   pilot form). The pilot form is still reachable from "Start a founder pilot" (hero) and the contact section.
+3. NO SECOND CONSENT PROMPT: the choice is also saved as one small cookie on .quorumvault.org (name quorum_cookie_consent, 1 year,
+   SameSite=Lax, Secure; holds only the choice and the time). The app reads it, and a choice made in the app is read here. Off
+   quorumvault.org (localhost, preview URLs) the cookie is host-only. REQUIRES the matching app update (Sprint 4 app zip).
+4. VISIT / CLICK COUNTS: the page sends an anonymous "site_view" on load and "site_cta_click" when a link to the app or a tracked
+   button is tapped, to https://app.quorumvault.org/api/events. No cookie, no local storage, no id; payload = page, button name
+   (the link's utm_content), device class, campaign tags. REQUIRES the matching app update (Sprint 4 app zip) to be accepted.
+5. COOKIE POLICY (server.js /cookies): names the shared cookie, the two choices and the anonymous counter; no longer says the app
+   uses no cookies.
+
+6. DECISION LINK FIX: "Thinking of leaving a job to start something of your own?" used ?scenario=leave_job, which the app does not
+   have, so it opened an empty box. It now uses side_project (the app's scenario about going full-time on something you have built
+   on the side); the link's tracking tag (decision_leave_job) is unchanged. A test now checks every scenario link against the app's list.
+
+NOT CHANGED (by request): the Meta Pixel on every page. Still true and still open:
+  - This page and the /kunal and other card pages load the pixel regardless of the banner choice, and only index.html has a banner.
+  - The Cookie Policy lists the pixel's cookies as "consent required" while it loads without consent.
