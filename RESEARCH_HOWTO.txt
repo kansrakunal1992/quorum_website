@@ -1,0 +1,37 @@
+QUORUM INDEPENDENT RESEARCH — how this works and how to add the next file
+=========================================================================
+
+WHAT WAS ADDED
+  research-data.js   the ONLY file you edit to add a research file (a list)
+  research.js        builds the pages, sitemap.xml, llms.txt and .md twin
+  research-pdfs/     one PDF per file
+  server.js          2 lines added (import + registerResearch(app))
+  index.html         "Proof, not a pitch" section rebuilt as 3 labelled rows
+  decision-library.html  two links pointing to /research
+  robots.txt         explicit welcome for search + AI crawlers
+  tests/research.test.mjs   node --test tests/research.test.mjs
+  DELETE the old sitemap.xml: it is now generated (research.js) and
+  includes the research pages automatically.
+
+URLS
+  /research                      listing + upcoming checkpoints
+  /research/<slug>               the file page (HTML, readable on a phone)
+  /research/<slug>.md            plain-text version for AI agents
+  /research-pdfs/<name>.pdf      the full PDF
+  /sitemap.xml  /llms.txt        generated
+
+ADD FILE No. 2 (5 minutes)
+  1. Copy the PDF into research-pdfs/
+  2. In research-data.js, copy the last object, paste it ABOVE the "]"
+     and change: number, slug, title, subtitle, seoTitle (<=70 chars),
+     seoDescription (<=170), company, decisionDate, published, pdf,
+     pages, sources, summary, alternatives, findings, checkpoints.
+  3. node --test tests/research.test.mjs   (checks tags, dates, PDF exists)
+  4. Deploy.  Nothing else changes.
+
+WHEN A CHECKPOINT DATE PASSES
+  In research-data.js set that checkpoint's status to 'right' | 'wrong' |
+  'void', and fill checkedOn ('YYYY-MM-DD') and result (one or two sentences,
+  with the source). Also bump the file's "updated" date. The page, sitemap
+  lastmod and llms.txt update automatically. Until you do, a past-due
+  checkpoint shows "Due, not yet scored" so it can never look quietly dropped.

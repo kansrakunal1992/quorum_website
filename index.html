@@ -562,6 +562,18 @@
     .rec-journey-cta svg { transition: transform 0.2s; }
     .rec-journey-cta:hover svg { transform: translateX(3px); }
 
+    /* Proof section v2 — three labelled rows (research / library / journey) */
+    .rec-rows { display: grid; gap: 16px; margin-top: 40px; max-width: 760px; }
+    .rec-row { display: block; border: 1px solid var(--b1); border-radius: 20px; padding: 28px 32px; background: var(--card); transition: border-color 0.2s; }
+    .rec-row:hover, .rec-row:focus-visible { border-color: var(--gold-lo); }
+    .rec-row.lead { border-color: var(--gold-lo); }
+    .rec-row .rec-journey-title { font-size: 22px; margin: 4px 0 8px; }
+    .rec-row p { font-size: 15px; color: var(--t3); line-height: 1.75; margin: 0 0 14px; }
+    .rec-row .rec-journey-cta { font-size: 13px; }
+    .prov-badge.research { color: var(--gold); border-color: var(--gold-lo); background: var(--gold-glow); }
+    .prov-badge.research::before { background: var(--gold); }
+    @media (max-width: 600px) { .rec-row { padding: 24px 22px; } }
+
     @media (max-width: 980px) {
       .rec-layout { grid-template-columns: 1fr; gap: 32px; }
     }
@@ -2902,31 +2914,30 @@
   <div class="s">
     <div class="sh r">
       <span class="eyebrow">Proof, not a pitch</span>
-      <h2 class="display" style="font-size: clamp(28px,3.2vw,40px);">One decision → a pattern.</h2>
+      <h2 class="display" style="font-size: clamp(28px,3.2vw,40px);">Work you can check.</h2>
     </div>
-    <p class="r d1" style="font-size:16px; color:var(--t2); line-height:1.9; max-width:640px; margin-bottom:8px;">A single decision can show a useful read. Several decisions, connected, start to reveal how someone repeatedly approaches risk, uncertainty, and trade-offs. Here's what that looks like.</p>
+    <p class="r d1" style="font-size:16px; color:var(--t2); line-height:1.9; max-width:640px; margin-bottom:8px;">Three bodies of work, each labelled for what it is: research on real companies, and illustrative examples that name no one.</p>
 
-    <div class="rec-layout r d2" style="grid-template-columns:1fr;">
-      <div class="rec-journey">
-        <span class="prov-badge illustrative" style="align-self:flex-start;">Illustrative</span>
-        <span class="rec-tag">The Journey</span>
-        <h3 class="rec-journey-title">Four decisions. One person. A pattern that started noticing itself.</h3>
-        <p class="rec-journey-desc">One founder's composite record, in order — illustrative, and structurally linked in ways nobody set out to design.</p>
-        <a href="/journey?ref=index_record" class="rec-journey-cta">
-          Read the full record
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
-      </div>
+    <div class="rec-rows r d2">
+      <a href="/research?ref=index_record" class="rec-row lead">
+        <span class="prov-badge research">Independent research · real company</span>
+        <h3 class="rec-journey-title">A real company's decision, with dates on which we can be proved wrong.</h3>
+        <p>Decision File No. 1 reconstructs Vedanta's 2023 demerger as it was taken, tags every claim by source, and ends with three dated checkpoints.</p>
+        <span class="rec-journey-cta">Read the research <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+      <a href="/decision-library?ref=index_record" class="rec-row">
+        <span class="prov-badge illustrative">Illustrative</span>
+        <h3 class="rec-journey-title">The Decision Library: twenty decisions across five kinds of high-stakes call.</h3>
+        <p>Composite briefs. No real company's name.</p>
+        <span class="rec-journey-cta">Browse the library <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+      <a href="/journey?ref=index_record" class="rec-row">
+        <span class="prov-badge illustrative">Illustrative</span>
+        <h3 class="rec-journey-title">The Journey: four decisions, one person, a pattern that started noticing itself.</h3>
+        <p>One founder's composite record, in order, structurally linked in ways nobody set out to design.</p>
+        <span class="rec-journey-cta">Read the full record <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
     </div>
-
-    <p class="r d3" style="font-size:14px; color:var(--t4); margin-top:28px; line-height:1.7;">
-      <a href="/decision-library?ref=index_record" style="color:var(--gold); border-bottom:1px solid var(--gold-lo);">Browse the Decision Library: twenty decisions across five kinds of high-stakes call →</a>
-    </p>
-
-    <p class="r d3" style="font-size:13px; color:var(--t4); margin-top:20px; line-height:1.7;">
-      Curious what changes when the recommendation gets challenged?
-      <a href="/insights/what-ai-misses-in-hard-decisions?ref=index_record" style="color:var(--gold); border-bottom:1px solid var(--gold-lo);">Read the AI vs. Quorum experiment →</a>
-    </p>
   </div>
 </div>
 

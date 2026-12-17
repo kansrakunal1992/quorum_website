@@ -63,6 +63,7 @@ import path       from 'path'
 import fs         from 'fs'
 import { fileURLToPath } from 'url'
 import { parseWaitlistBody, saveSessionRequest } from './waitlist-fields.js'
+import { registerResearch } from './research.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const app       = express()
@@ -181,6 +182,12 @@ app.get('/founding-member.html', (_req, res) => res.redirect(301, '/founding-mem
 app.get('/journey.html', (_req, res) => res.redirect(301, '/journey'))
 app.get('/decision-library.html', (_req, res) => res.redirect(301, '/decision-library'))
 app.get('/insights-what-ai-misses-in-hard-decisions.html', (_req, res) => res.redirect(301, '/insights/what-ai-misses-in-hard-decisions'))
+
+/* ── Independent Research (/research, /research/:slug[.md], /sitemap.xml, /llms.txt) ──
+   Server-rendered from research-data.js. Registered BEFORE express.static so
+   the generated sitemap.xml replaces the old static file. PDFs live in
+   /research-pdfs and are served by express.static below. */
+registerResearch(app)
 
 // Serve index.html and any public assets (images, fonts, etc.)
 app.use(express.static(__dirname, {
